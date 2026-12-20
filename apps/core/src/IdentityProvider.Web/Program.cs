@@ -1,13 +1,20 @@
 using Duende.IdentityServer;
-using IdentityProvider.Web.Data;
-using IdentityProvider.Web.Models;
+using IdentityProvider.Application.Abstractions;
+using IdentityProvider.Infrastructure.Data;
+using IdentityProvider.Infrastructure.Identity;
 using IdentityProvider.Web.Configurations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. База данных
+builder.Logging.AddFilter("Microsoft.AspNetCore", LogLevel.Warning);
+if (!builder.Environment.IsDevelopment())
+{
+    builder.Logging.AddFilter((category, level) => level >= LogLevel.Warning);
+}
+
+// 1. Database
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -56,7 +63,8 @@ builder.Services.AddIdentityServer(options =>
 .AddInMemoryClients(AppConfig.Clients)
 .AddAspNetIdentity<AppUser>(); // Только для разработки!
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IRegistrationService, RegistrationService>();
+builder.Services.AddControllers();
 
 var app = builder.Build();
 
@@ -74,8 +82,6 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseIdentityServer();
 
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+app.MapControllers();
 
 app.Run();

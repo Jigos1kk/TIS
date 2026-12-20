@@ -1,5 +1,8 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/IdentityProvider.Application/IdentityProvider.Application.csproj" />
+    <Project Path="src/IdentityProvider.Domain/IdentityProvider.Domain.csproj" />
+    <Project Path="src/IdentityProvider.Infrastructure/IdentityProvider.Infrastructure.csproj" />
     <Project Path="src/IdentityProvider.Web/IdentityProvider.Web.csproj" />
   </Folder>
 </Solution>

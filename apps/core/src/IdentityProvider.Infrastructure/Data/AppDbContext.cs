@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using IdentityProvider.Web.Models;
+using IdentityProvider.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace IdentityProvider.Web.Data
+namespace IdentityProvider.Infrastructure.Data
 {
     public class AppDbContext : IdentityDbContext<AppUser>
     {

@@ -1,5 +1,7 @@
 html {
   font-size: 14px;
+  position: relative;
+  min-height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -8,17 +10,50 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
 body {
   margin-bottom: 60px;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem #fff, 0 0 0 0.25rem rgba(37, 140, 251, .3);
+}
+
+.form-control {
+  min-height: 46px;
+  border-color: #dce2eb;
+}
+
+.form-control:focus {
+  border-color: #258cfb;
+}
+
+.idp-card {
+  border-radius: 1rem;
+}
+
+.idp-badge {
+  letter-spacing: .12em;
+  color: #506078;
+}
+
+.btn-primary {
+  background-color: #3157d5;
+  border-color: #3157d5;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: #2647b8;
+  border-color: #2647b8;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {

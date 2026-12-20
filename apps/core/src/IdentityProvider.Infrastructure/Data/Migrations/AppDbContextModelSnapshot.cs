@@ -22,6 +22,23 @@ namespace IdentityProvider.Infrastructure.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("IdentityProvider.Infrastructure.Data.BootstrapState", b =>
+                {
+                    b.Property<string>("Key")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<bool>("Completed")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Key");
+
+                    b.ToTable("BootstrapStates");
+                });
+
             modelBuilder.Entity("IdentityProvider.Infrastructure.Identity.AppUser", b =>
                 {
                     b.Property<string>("Id")
